@@ -62,28 +62,59 @@ pip install -e .
 
 ### Training a Model / 训练模型
 
+Training uses a YAML configuration file:
+
 ```bash
-python cs336_basics/Training.py \
-    --data_path /path/to/tokenized_data.npy \
-    --vocab_size 10000 \
-    --d_model 512 \
-    --num_layers 6 \
-    --num_heads 8 \
-    --d_ff 2048 \
-    --batch_size 32 \
-    --context_length 256 \
-    --num_steps 10000
+python cs336_basics/Training.py --config_path /path/to/config.yaml
+```
+
+Example configuration file structure:
+```yaml
+model:
+  vocab_size: 10000
+  d_model: 512
+  num_layers: 6
+  num_heads: 8
+  d_ff: 2048
+  context_length: 256
+
+optimizer:
+  lr: 1e-3
+  betas: [0.9, 0.999]
+  weight_decay: 0.01
+
+training:
+  data_path: /path/to/tokenized_data.npy
+  batch_size: 32
+  num_steps: 10000
 ```
 
 ### Text Generation / 文本生成
 
-```bash
-python cs336_basics/Generate.py \
-    --model_path /path/to/checkpoint.pt \
-    --prompt "Once upon a time" \
-    --max_length 100 \
-    --temperature 0.8 \
-    --top_p 0.9
+Use the decode function programmatically:
+
+```python
+from cs336_basics.Generate import decode
+from cs336_basics.model_module import build_model
+import torch
+
+# Load your trained model
+model = build_model(vocab_size=10000, d_model=512, num_layers=6, ...)
+model.load_state_dict(torch.load('checkpoint.pt'))
+
+# Prepare prompt tokens
+prompt_tokens = torch.tensor([[1, 2, 3, 4]])  # Your tokenized prompt
+
+# Generate text
+generated = decode(
+    model=model,
+    prompt_tokens=prompt_tokens,
+    max_length=100,
+    temperature=0.8,
+    top_p=0.9,
+    eos_token_id=0,
+    device='cuda'
+)
 ```
 
 ### Training BPE Tokenizer / 训练BPE分词器
