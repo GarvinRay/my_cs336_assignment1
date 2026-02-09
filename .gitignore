@@ -161,3 +161,10 @@ cython_debug/
 
 .ruff_cache/
 *.zip
+
+/wandb/
+/outputs/
+/datasets/
+/config/
+/checkpoints/
+/logs/
