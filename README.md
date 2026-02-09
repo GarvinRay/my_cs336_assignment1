@@ -6,45 +6,11 @@ For a full description of the assignment, see the assignment handout at
 If you see any issues with the assignment handout or code, please feel free to
 raise a GitHub issue or open a pull request with a fix.
 
-## Setup
+# 一些想法
+这个作业我基本实现了模型的大部分内容，除了BPE的工程上的细节懒得去实现了（有点恶心）。
+emmm，在写RoPE的时候说实话我感觉比较难去想，但是写出来了之后又会感觉实际上还好，不算太难。其他的模块倒是比较经典，不算难了，维度对不上就用这个uv pytest看一下，简单debug就可以实现了。
+最后没有怎么调参，用了pdf中给的最简单的一个配置，生成的文本如下，有点好笑（
 
-### Environment
-We manage our environments with `uv` to ensure reproducibility, portability, and ease of use.
-Install `uv` [here](https://github.com/astral-sh/uv) (recommended), or run `pip install uv`/`brew install uv`.
-We recommend reading a bit about managing projects in `uv` [here](https://docs.astral.sh/uv/guides/projects/#managing-dependencies) (you will not regret it!).
-
-You can now run any code in the repo using
-```sh
-uv run <python_file_path>
-```
-and the environment will be automatically solved and activated when necessary.
-
-### Run unit tests
-
-
-```sh
-uv run pytest
-```
-
-Initially, all tests should fail with `NotImplementedError`s.
-To connect your implementation to the tests, complete the
-functions in [./tests/adapters.py](./tests/adapters.py).
-
-### Download data
-Download the TinyStories data and a subsample of OpenWebText
-
-``` sh
-mkdir -p data
-cd data
-
-wget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-train.txt
-wget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-valid.txt
-
-wget https://huggingface.co/datasets/stanford-cs336/owt-sample/resolve/main/owt_train.txt.gz
-gunzip owt_train.txt.gz
-wget https://huggingface.co/datasets/stanford-cs336/owt-sample/resolve/main/owt_valid.txt.gz
-gunzip owt_valid.txt.gz
-
-cd ..
-```
-
+# Generated text (sample)
+Once upon a time, they saw a big bear. The bear wanted to take the shiny thing from the forest. So, the bear picked up the shiny thing with his teeth and put it in his mouth. The bear was very happy to have the shiny thing.
+After a while, the bear started to feel tired. He decided to take a nap under a big tree. While he was napping, a little bird flew down and sat on the bear's back. The bear was happy to see the bear and the shiny thing. They became good friends and play.
